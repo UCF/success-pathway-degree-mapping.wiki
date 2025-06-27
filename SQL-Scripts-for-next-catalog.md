@@ -3,29 +3,37 @@
 3. One of them takes a long time
 
 
---exec CloneUCFDegrees @SourceCatalogId=2, @TargetCatalogId=3
---exec ClonePartnerDegree @SourceCatalogId=2, @TargetCatalogId=3
-
---exec UpdateUCFCourseId @TargetCatalogId = 3
---exec UpdateUCFDegreeId @TargetCatalogId=3
-
---exec CloneCourses @SourceCatalogId = 2
---exec CloneCourseMapper @SourceCatalogId = 2
-
---exec CloneCustomCourseMapper @SourceCatalogId = 2
---exec CloneCustomCourseSemester @SourceCatalogId = 2
-
---exec CloneNotes @SourceCatalogId = 2
+--RUN EACH STORED PROCEDURE, ONE AT A TIME
+declare @NewCatalogId int
+declare @OldCatalogId int
+set @NewCatalogId = 4
+set @OldCatalogId =3
 
 
+--exec CloneUCFDegrees @SourceCatalogId=@OldCatalogId, @TargetCatalogId=@NewCatalogId
+--exec ClonePartnerDegree @SourceCatalogId=@OldCatalogId, @TargetCatalogId=@NewCatalogId
 
---update [Catalog] set Active = 1 where id = 2
---update [Catalog] set [Current] = 1 where id = 2
+--exec UpdateUCFCourseId @TargetCatalogId = @NewCatalogId
+--exec UpdateUCFDegreeId @TargetCatalogId = @NewCatalogId
+
+--exec CloneCourses @SourceCatalogId = @OldCatalogId
+--exec CloneCourseMapper @SourceCatalogId = @OldCatalogId --THIS ONE TAKES A LONG TIME
+
+--exec CloneCustomCourseMapper @SourceCatalogId = @OldCatalogId
+--exec CloneCustomCourseSemester @SourceCatalogId = @OldCatalogId
+
+--exec CloneNotes @SourceCatalogId = @OldCatalogId
+
+
+
+--update [Catalog] set Active = 1 where id = @NewCatalogId -- SETS THE CATALOG TO ACTIVE SO THAT IS VIEWABLE ON THE PORTAL (DisplayOnWeb display it on the website)
+--update [Catalog] set [Current] = 1 where id = @NewCatalogId --SETS THE CURRENT CATALOG, THERE CAN ONLY BE ONE CURRENT CATALOG, SET THE RESET TO 0
+
+
+
 --update [Catalog] set [Current] = 0 where id = 1
 
 
 
----Update these stored procedures
---CloneUCFDegrees
---ClonePartnerDegree
---CloneCourses
+--update [Catalog] set [Current] = 0 where id = 2
+
