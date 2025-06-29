@@ -3,7 +3,8 @@
 3. One of them takes a long time
 
 
---RUN EACH STORED PROCEDURE, ONE AT A TIME
+# RUN EACH STORED PROCEDURE, ONE AT A TIME
+
 declare @NewCatalogId int
 declare @OldCatalogId int
 set @NewCatalogId = 4
